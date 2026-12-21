@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logistique de l'école · GeoPrisme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11151f);--ink:light-dark(#16202a,#e8ebf3);--mut:light-dark(#5b6670,#a3acb8);--pan:light-dark(#fff,#1a2030);--line:light-dark(#e6e5ee,#2e3648);--acc:#c92a80;--acc2:light-dark(#b3261e,#ff7b70);--head:#1f3266;--navd:#152350;--ok:light-dark(#1f7a4d,#7fd0a5);--warn:light-dark(#9a6a00,#e8b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+header{background:var(--head);color:#fff}
+.navbar{background:var(--navd)}
+.top span.s{font-weight:500;color:#d9def0}
+.top p{margin:2px 0 0;color:#d9def0;font-size:13px}
+.back{color:#fff;font-weight:600;text-decoration:none;margin-left:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+h1{font-size:clamp(20px,3vw,26px);line-height:1.15;margin:0;font-weight:800;letter-spacing:.01em}
+.status{font-size:13px;color:#d9def0;flex-wrap:wrap;display:flex;align-items:center;gap:8px}
+.status i{width:9px;height:9px;border-radius:50%;background:#888;display:inline-block}
+.status.on i{background:#5fbf6e}.status.off i{background:#e8b84a}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#d9def0;text-decoration:none;padding:14px 18px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;border-color:var(--acc)}
+nav a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+main{padding:24px 0 60px}
+section[hidden]{display:none}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px;border-radius:12px;overflow:hidden}
+.kpi{background:var(--pan);padding:16px 18px}
+.kpi b{display:block;font-size:40px;line-height:1.05;font-weight:800}
+.kpi span{color:var(--mut);font-size:14px}
+.kpi b{color:light-dark(#1f3266,#b9c6ee)}.kpi.alert b{color:var(--acc2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.panel{background:var(--pan);border:1px solid var(--line);padding:18px;border-radius:12px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar .t{height:14px;background:var(--bg)}
+.bar .t div{height:100%;background:var(--ink)}
+.bar .t div{background:var(--head)}.bar.r .t div{background:var(--acc)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.alerts li:last-child{border:0}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:2px;white-space:nowrap;display:inline-block}
+.e-bon{background:light-dark(#dcebdc,#24402a);color:var(--ok)}
+.e-use{background:light-dark(#f3e6c4,#4a3a14);color:var(--warn)}
+.e-rep{background:light-dark(#f6d6cf,#5a2116);color:var(--acc2)}
+.e-hs{background:var(--ink);color:var(--pan)}
+.low{background:var(--acc);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:end}
+.tools .grow{flex:1 1 220px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--pan);border:1px solid var(--line);border-radius:8px}
+textarea{min-height:70px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--pan);border-radius:8px;cursor:pointer;font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.ghost{border-color:transparent;background:transparent;text-decoration:underline}
+table{width:100%;border-collapse:collapse;background:var(--pan);border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600;background:light-dark(#f1f2f8,#161b28);cursor:pointer;user-select:none;white-space:nowrap}
+th.nos{cursor:default}
+td.n{font-variant-numeric:tabular-nums;font-weight:700}
+td .sub{display:block;color:var(--mut);font-size:13px}
+tr:hover td{background:light-dark(#f8f9fc,#20283a)}
+.acts{white-space:nowrap;text-align:right}
+.empty{padding:30px;text-align:center;color:var(--mut);background:var(--pan);border:1px dashed var(--line)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.room{background:var(--pan);border:1px solid var(--line);padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:6px}
+.room b{font-size:20px}
+.room .big{font-size:30px;font-weight:800;line-height:1}
+.room .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.form .full{grid-column:1/-1}
+dialog{border:0;padding:0;background:var(--pan);color:var(--ink);width:min(640px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .hd{background:var(--head);color:#fff;padding:14px 20px;font-weight:700;font-size:19px}
+dialog form{padding:20px}
+.dlgacts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--head);color:#fff;padding:10px 14px;display:none;gap:12px;align-items:center;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw}
+#toast.on{display:flex}
+#toast button{background:transparent;color:#fff;border-color:#fff;min-height:36px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.mv-in{color:var(--ok);font-weight:700}.mv-out{color:var(--acc2);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}.acts{text-align:start}.kpi b{font-size:32px}}
+@media(prefers-reduced-motion:no-preference){.bar .t div{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div>
+   <h1>GéoPrisme <span class="s">· Logistique de l'école</span></h1>
+   <p>Inventaire du matériel : bancs, tableaux, fournitures, informatique…</p>
+  </div>
+  <div class="status" id="status"><i></i><span>Connexion…</span><a href="logout.php" class="back">Déconnexion</a><a href="/controle/" class="back">← Espace interne</a></div>
+ </div>
+ <div class="navbar"><nav id="nav" class="wrap" aria-label="Sections">
+   <a href="#tableau">Tableau de bord</a>
+   <a href="#inventaire">Inventaire</a>
+   <a href="#mouvements">Mouvements</a>
+   <a href="#salles">Salles</a>
+ </nav></div>
+</header>
+
+<main class="wrap">
+ <section id="v-tableau">
+  <h2 id="dash-title">Vue d'ensemble</h2>
+  <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+   <div class="panel"><h3>À traiter</h3><ul class="alerts" id="alerts"></ul></div>
+   <div class="panel"><h3>Unités par catégorie</h3><div id="bycat"></div></div>
+   <div class="panel"><h3>État du matériel</h3><div id="byetat"></div></div>
+   <div class="panel"><h3>Derniers mouvements</h3><ul class="alerts" id="lastmv"></ul></div>
+  </div>
+ </section>
+
+ <section id="v-inventaire" hidden>
+  <h2>Inventaire</h2>
+  <div class="tools">
+   <div class="grow"><label for="q">Rechercher</label><input id="q" type="search" placeholder="Banc, stylo, tableau…"></div>
+   <div><label for="fcat">Catégorie</label><select id="fcat"></select></div>
+   <div><label for="fsalle">Salle</label><select id="fsalle"></select></div>
+   <div><label for="fetat">État</label><select id="fetat"></select></div>
+   <button class="pri" id="add">Ajouter un article</button>
+   <button id="csv">Exporter (CSV)</button>
+  </div>
+  <div id="inv"></div>
+ </section>
+
+ <section id="v-mouvements" hidden>
+  <h2>Mouvements</h2>
+  <div class="panel" style="margin-bottom:20px">
+   <h3>Enregistrer un mouvement</h3>
+   <form id="mvform" class="form">
+    <div><label for="mtype">Type</label><select id="mtype">
+     <option value="entree">Entrée (achat, don)</option>
+     <option value="sortie">Sortie (distribution, perte)</option>
+     <option value="transfert">Transfert vers une autre salle</option>
+     <option value="etat">Changement d'état (casse, réparation)</option>
+    </select></div>
+    <div class="full"><label for="mitem">Article</label><select id="mitem"></select></div>
+    <div><label for="mqte">Quantité</label><input id="mqte" type="number" min="1" value="1" inputmode="numeric"></div>
+    <div id="mto-w" hidden><label for="mto">Vers la salle</label><select id="mto"></select></div>
+    <div id="metat-w" hidden><label for="metat">Nouvel état</label><select id="metat"></select></div>
+    <div><label for="mpar">Par</label><input id="mpar" placeholder="Nom de la personne"></div>
+    <div class="full"><label for="mnote">Motif / note</label><input id="mnote" placeholder="Ex. distribution aux élèves de CM2"></div>
+    <div class="full"><button class="pri" type="submit">Enregistrer</button></div>
+   </form>
+  </div>
+  <h3>Historique</h3>
+  <div id="mvlist"></div>
+ </section>
+
+ <section id="v-salles" hidden>
+  <h2>Salles et lieux</h2>
+  <form id="roomform" class="tools">
+   <div class="grow"><label for="rnom">Nouvelle salle</label><input id="rnom" placeholder="Ex. Salle CM1 A, Magasin, Bibliothèque"></div>
+   <div class="grow"><label for="rresp">Responsable</label><input id="rresp" placeholder="Ex. M. Konan"></div>
+   <button class="pri" type="submit">Ajouter la salle</button>
+  </form>
+  <div class="rooms" id="rooms"></div>
+ </section>
+</main>
+
+<dialog id="dlg">
+ <div class="hd" id="dlg-t">Article</div>
+ <form id="itemform" method="dialog">
+  <div class="form">
+   <div class="full"><label for="i-nom">Nom de l'article</label><input id="i-nom" required placeholder="Ex. Table-banc double"></div>
+   <div><label for="i-cat">Catégorie</label><select id="i-cat"></select></div>
+   <div><label for="i-salle">Salle</label><select id="i-salle"></select></div>
+   <div><label for="i-qte">Quantité</label><input id="i-qte" type="number" min="0" value="1" inputmode="numeric"></div>
+   <div><label for="i-etat">État</label><select id="i-etat"></select></div>
+   <div><label for="i-seuil">Seuil d'alerte (stock min.)</label><input id="i-seuil" type="number" min="0" value="0" inputmode="numeric"></div>
+   <div><label for="i-prix">Prix unitaire (FCFA)</label><input id="i-prix" type="number" min="0" value="0" inputmode="numeric"></div>
+   <div class="full"><label for="i-note">Remarque</label><textarea id="i-note" placeholder="Marque, n° d'inventaire, fournisseur…"></textarea></div>
+  </div>
+  <div class="dlgacts">
+   <button type="button" class="ghost" id="i-del">Supprimer</button>
+   <button type="button" id="i-cancel">Annuler</button>
+   <button type="submit" class="pri">Enregistrer</button>
+  </div>
+ </form>
+</dialog>
+
+<div id="toast" role="status"><span id="toast-t"></span><button id="toast-b" class="sm" hidden>Annuler</button></div>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Math.max(0,Math.round(+v||0));
+const fmt=n=>Number(n||0).toLocaleString('fr-FR');
+const CATS=['Mobilier','Tableaux','Fournitures','Manuels et livres','Informatique','Sport','Laboratoire','Entretien','Cantine','Autre'];
+const ETATS=['Bon','Usé','À réparer','Hors service'];
+const ECLS={'Bon':'e-bon','Usé':'e-use','À réparer':'e-rep','Hors service':'e-hs'};
+const MVLBL={entree:'Entrée',sortie:'Sortie',transfert:'Transfert',etat:"Changement d'état"};
+const K='ecole-materiel-v1';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let S={items:{},moves:{},salles:{}};
+let db=null,sort={k:'nom',d:1};
+
+const tag=e=>`<span class="tag ${ECLS[e]||''}">${esc(e)}</span>`;
+const items=()=>Object.entries(S.items).map(([id,d])=>({id,...d}));
+const salleNames=()=>{const s=new Set(Object.values(S.salles).map(r=>r.nom));items().forEach(i=>i.salle&&s.add(i.salle));return [...s].sort((a,b)=>a.localeCompare(b,'fr'))};
+const isLow=i=>i.seuil>0&&i.qte<=i.seuil;
+
+/* stockage */
+function setStatus(cls,t){$('status').className='status '+cls;$('status').querySelector('span').textContent=t}
+function saveLocal(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d)S={items:d.items||{},moves:d.moves||{},salles:d.salles||{}}}catch(e){}}
+async function api(body){const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'same-origin'});if(r.status===401){location.reload();throw 0}if(!r.ok)throw new Error(r.status);return r.json()}
+async function put(col,id,obj){obj={...obj,maj:new Date().toISOString()};S[col][id]=obj;render();
+ try{await api({a:'put',col,id,data:obj})}catch(e){toast("Échec de l'enregistrement : vérifiez la connexion")}}
+async function del(col,id){delete S[col][id];render();
+ try{await api({a:'del',col,id})}catch(e){toast('Échec de la suppression')}}
+/* toast avec annulation */
+let tt,undoFn=null;
+function toast(t,undo){$('toast-t').textContent=t;undoFn=undo||null;$('toast-b').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:3500)}
+$('toast-b').onclick=()=>{undoFn&&undoFn();undoFn=null;$('toast').classList.remove('on')};
+
+/* navigation */
+const VIEWS=['tableau','inventaire','mouvements','salles'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tableau';
+ VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',route);
+
+/* listes déroulantes */
+function fillSel(id,opts,all){const el=$(id),cur=el.value;el.innerHTML=(all?`<option value="">${all}</option>`:'')+opts.map(o=>typeof o==='string'?`<option>${esc(o)}</option>`:`<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');if([...el.options].some(o=>o.value===cur))el.value=cur}
+
+/* rendu */
+function render(){
+ const its=items(),sal=salleNames();
+ fillSel('fcat',CATS,'Toutes');fillSel('fsalle',sal,'Toutes');fillSel('fetat',ETATS,'Tous');
+ fillSel('i-cat',CATS);fillSel('i-salle',sal.length?sal:['Magasin']);fillSel('i-etat',ETATS);
+ fillSel('mitem',its.sort((a,b)=>a.nom.localeCompare(b.nom,'fr')).map(i=>({v:i.id,t:`${i.nom} · ${i.salle} · ${i.etat} (${i.qte})`})));
+ fillSel('mto',sal);fillSel('metat',ETATS);
+ dash(its);inv(its);moves();rooms(its);
+}
+
+function bars(rows,cls){const m=Math.max(1,...rows.map(r=>r[1]));
+ return rows.length?rows.map(([k,v])=>`<div class="bar ${cls||''}"><span>${esc(k)}</span><div class="t"><div style="width:${v/m*100}%"></div></div><em>${fmt(v)}</em></div>`).join(''):'<p class="note">Aucune donnée.</p>'}
+
+function dash(its){
+ const units=its.reduce((s,i)=>s+i.qte,0),val=its.reduce((s,i)=>s+i.qte*(i.prix||0),0);
+ const rep=its.filter(i=>i.etat==='À réparer'||i.etat==='Hors service'),low=its.filter(isLow);
+ const repU=rep.reduce((s,i)=>s+i.qte,0);
+ $('dash-title').textContent=its.length?(rep.length+low.length?`${rep.length+low.length} point${rep.length+low.length>1?'s':''} à traiter sur ${fmt(units)} unités de matériel`:`Tout le matériel est en ordre : ${fmt(units)} unités`):"Commencez par ajouter le matériel de l'école";
+ $('kpis').innerHTML=[[fmt(its.length),"types d'articles"],[fmt(units),'unités au total'],[fmt(salleNames().length),'salles et lieux'],[fmt(val)+' F','valeur estimée (FCFA)'],[fmt(repU),'unités à réparer ou hors service',repU>0],[fmt(low.length),'stocks sous le seuil',low.length>0]]
+  .map(([b,s,a])=>`<div class="kpi${a?' alert':''}"><b>${b}</b><span>${s}</span></div>`).join('');
+ const al=[...low.map(i=>`<li><span><b>${esc(i.nom)}</b> · ${esc(i.salle)}<span class="sub" style="display:block;color:var(--mut);font-size:13px">Reste ${fmt(i.qte)}, seuil ${fmt(i.seuil)}</span></span><span class="tag low">Stock bas</span></li>`),
+  ...rep.map(i=>`<li><span><b>${esc(i.nom)}</b> · ${esc(i.salle)}<span style="display:block;color:var(--mut);font-size:13px">${fmt(i.qte)} unité${i.qte>1?'s':''}</span></span>${tag(i.etat)}</li>`)];
+ $('alerts').innerHTML=al.join('')||'<li><span>Rien à signaler.</span></li>';
+ const by=(f)=>{const m={};its.forEach(i=>m[f(i)]=(m[f(i)]||0)+i.qte);return m};
+ const c=by(i=>i.cat);$('bycat').innerHTML=bars(Object.entries(c).sort((a,b)=>b[1]-a[1]));
+ const e=by(i=>i.etat);$('byetat').innerHTML=ETATS.map(k=>`<div class="bar ${k==='Bon'?'':'r'}"><span>${k}</span><div class="t"><div style="width:${units?(e[k]||0)/units*100:0}%"></div></div><em>${fmt(e[k]||0)}</em></div>`).join('');
+ const mv=Object.values(S.moves).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+ $('lastmv').innerHTML=mv.map(m=>`<li><span><b>${esc(MVLBL[m.type]||m.type)}</b> · ${fmt(m.qte)} × ${esc(m.nom)}<span style="display:block;color:var(--mut);font-size:13px">${esc(mvDesc(m))}</span></span><span class="note" style="margin:0">${esc(dt(m.date))}</span></li>`).join('')||'<li><span>Aucun mouvement enregistré.</span></li>';
+}
+const dt=s=>{if(!s)return '';const d=new Date(s);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const mvDesc=m=>m.type==='transfert'?`${m.de} → ${m.vers}`:m.type==='etat'?`${m.de} : ${m.etatAvant||''} → ${m.etatApres||''}`:(m.de||'');
+
+let shown=[];
+function inv(its){
+ const q=$('q').value.trim().toLowerCase(),fc=$('fcat').value,fs=$('fsalle').value,fe=$('fetat').value;
+ shown=its.filter(i=>(!fc||i.cat===fc)&&(!fs||i.salle===fs)&&(!fe||i.etat===fe)&&(!q||[i.nom,i.cat,i.salle,i.note].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>{const x=a[sort.k],y=b[sort.k];return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'fr'))*sort.d});
+ if(!its.length){$('inv').innerHTML='<div class="empty">Aucun article pour l\'instant. Cliquez sur « Ajouter un article ».</div>';return}
+ if(!shown.length){$('inv').innerHTML='<div class="empty">Aucun article ne correspond à ces filtres.</div>';return}
+ const ar=k=>sort.k===k?(sort.d>0?' ▲':' ▼'):'';
+ const tot=shown.reduce((s,i)=>s+i.qte,0);
+ $('inv').innerHTML=`<table class="stack" id="inv-table"><thead><tr><th data-k="nom">Article${ar('nom')}</th><th data-k="cat">Catégorie${ar('cat')}</th><th data-k="salle">Salle${ar('salle')}</th><th data-k="qte">Quantité${ar('qte')}</th><th data-k="etat">État${ar('etat')}</th><th class="nos"></th></tr></thead><tbody>${
+ shown.map(i=>`<tr><td><b>${esc(i.nom)}</b>${i.note?`<span class="sub">${esc(i.note)}</span>`:''}</td><td>${esc(i.cat)}</td><td>${esc(i.salle)}</td><td class="n">${fmt(i.qte)}${isLow(i)?' <span class="tag low">Stock bas</span>':''}</td><td>${tag(i.etat)}</td><td class="acts"><button class="sm" data-ed="${esc(i.id)}">Modifier</button> <button class="sm" data-mv="${esc(i.id)}">Mouvement</button></td></tr>`).join('')}</tbody></table><p class="note">${shown.length} article${shown.length>1?'s':''} affiché${shown.length>1?'s':''}, ${fmt(tot)} unités.</p>`;
+}
+$('inv').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sort=sort.k===k?{k,d:-sort.d}:{k,d:1};render();return}
+ const ed=e.target.closest('[data-ed]');if(ed)openItem(ed.dataset.ed);
+ const mv=e.target.closest('[data-mv]');if(mv){$('mitem').value=mv.dataset.mv;location.hash='mouvements';$('mtype').focus()}});
+['q','fcat','fsalle','fetat'].forEach(id=>$(id).addEventListener('input',()=>inv(items())));
+
+function moves(){
+ const mv=Object.values(S.moves).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('mvlist').innerHTML=mv.length?`<div><table class="stack"><thead><tr><th class="nos">Date</th><th class="nos">Type</th><th class="nos">Article</th><th class="nos">Qté</th><th class="nos">Détail</th><th class="nos">Par</th></tr></thead><tbody>${
+  mv.map(m=>`<tr><td>${esc(dt(m.date))}</td><td class="${m.type==='entree'?'mv-in':m.type==='sortie'?'mv-out':''}">${esc(MVLBL[m.type]||m.type)}</td><td><b>${esc(m.nom)}</b>${m.note?`<span class="sub">${esc(m.note)}</span>`:''}</td><td class="n">${m.type==='sortie'?'−':m.type==='entree'?'+':''}${fmt(m.qte)}</td><td>${esc(mvDesc(m))}</td><td>${esc(m.par)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun mouvement enregistré.</div>';
+}
+
+function rooms(its){
+ const sal=salleNames();
+ $('rooms').innerHTML=sal.map(n=>{const ii=its.filter(i=>i.salle===n),u=ii.reduce((s,i)=>s+i.qte,0),r=ii.filter(i=>i.etat==='À réparer'||i.etat==='Hors service').length;
+  const rec=Object.entries(S.salles).find(([,x])=>x.nom===n);
+  return `<div class="room"><b>${esc(n)}</b>${rec&&rec[1].resp?`<span class="note" style="margin:0">Responsable : ${esc(rec[1].resp)}</span>`:''}<span class="big">${fmt(u)}</span><span class="note" style="margin:0">unités · ${ii.length} article${ii.length>1?'s':''}${r?` · <b style="color:var(--acc2)">${r} à réparer</b>`:''}</span><div class="row"><button class="sm" data-see="${esc(n)}">Voir le matériel</button>${rec&&!ii.length?`<button class="sm ghost" data-rdel="${esc(rec[0])}">Retirer</button>`:''}</div></div>`}).join('')||'<div class="empty">Aucune salle. Ajoutez vos classes, le magasin, la bibliothèque…</div>';
+}
+$('rooms').addEventListener('click',e=>{const s=e.target.closest('[data-see]');if(s){$('q').value='';$('fcat').value='';$('fetat').value='';$('fsalle').value=s.dataset.see;location.hash='inventaire';inv(items())}
+ const d=e.target.closest('[data-rdel]');if(d){const id=d.dataset.rdel,old=S.salles[id];del('salles',id);toast('Salle retirée',()=>put('salles',id,old))}});
+$('roomform').addEventListener('submit',e=>{e.preventDefault();const nom=$('rnom').value.trim();if(!nom)return;
+ if(salleNames().some(n=>n.toLowerCase()===nom.toLowerCase())){toast('Cette salle existe déjà');return}
+ put('salles',uid(),{nom,resp:$('rresp').value.trim()});$('rnom').value='';$('rresp').value='';toast('Salle ajoutée')});
+
+/* fiche article */
+let editing=null;
+function openItem(id){editing=id||null;const i=id?S.items[id]:{nom:'',cat:'Mobilier',salle:$('fsalle').value||salleNames()[0]||'Magasin',qte:1,etat:'Bon',seuil:0,prix:0,note:''};
+ $('dlg-t').textContent=id?'Modifier l\'article':'Nouvel article';
+ ['nom','cat','salle','qte','etat','seuil','prix','note'].forEach(k=>$('i-'+k).value=i[k]??'');
+ $('i-del').hidden=!id;$('dlg').showModal();$('i-nom').focus()}
+$('add').onclick=()=>openItem();
+$('i-cancel').onclick=()=>$('dlg').close();
+$('itemform').addEventListener('submit',e=>{e.preventDefault();const nom=$('i-nom').value.trim();if(!nom){$('i-nom').focus();return}
+ const o={nom,cat:$('i-cat').value,salle:$('i-salle').value,qte:num($('i-qte').value),etat:$('i-etat').value,seuil:num($('i-seuil').value),prix:num($('i-prix').value),note:$('i-note').value.trim()};
+ put('items',editing||uid(),o);$('dlg').close();toast(editing?'Article modifié':'Article ajouté')});
+$('i-del').onclick=()=>{const id=editing,old=S.items[id];$('dlg').close();del('items',id);toast(`« ${old.nom} » supprimé`,()=>put('items',id,old))};
+
+/* mouvements */
+function syncMv(){const t=$('mtype').value;$('mto-w').hidden=t!=='transfert';$('metat-w').hidden=t!=='etat'}
+$('mtype').addEventListener('change',syncMv);
+function twin(i,patch){return items().find(x=>x.id!==i.id&&x.nom===i.nom&&x.cat===i.cat&&Object.keys(patch).every(k=>x[k]===patch[k])&&['salle','etat'].every(k=>k in patch||x[k]===i[k]))}
+function split(i,q,patch){const {id,...base}=i;
+ if(q>=i.qte){const t=twin(i,patch);if(t){put('items',t.id,{...strip(t),qte:t.qte+i.qte});del('items',id)}else put('items',id,{...base,...patch});return}
+ put('items',id,{...base,qte:i.qte-q});const t=twin(i,patch);
+ if(t)put('items',t.id,{...strip(t),qte:t.qte+q});else put('items',uid(),{...base,...patch,qte:q})}
+const strip=({id,...r})=>r;
+$('mvform').addEventListener('submit',e=>{e.preventDefault();const id=$('mitem').value,src=S.items[id];if(!src){toast("Choisissez d'abord un article");return}
+ const i={id,...src},t=$('mtype').value;let q=num($('mqte').value);if(!q){toast('Indiquez une quantité');return}
+ const m={type:t,nom:i.nom,itemId:id,qte:q,de:i.salle,par:$('mpar').value.trim(),note:$('mnote').value.trim(),date:new Date().toISOString()};
+ if(t==='entree')put('items',id,{...src,qte:i.qte+q});
+ else if(t==='sortie'){if(q>i.qte){toast(`Il ne reste que ${i.qte} unité(s)`);return}put('items',id,{...src,qte:i.qte-q})}
+ else if(t==='transfert'){const to=$('mto').value;if(!to||to===i.salle){toast('Choisissez une autre salle');return}if(q>i.qte){toast(`Il n'y a que ${i.qte} unité(s) ici`);return}m.vers=to;split(i,q,{salle:to})}
+ else{const ne=$('metat').value;if(ne===i.etat){toast("L'article est déjà dans cet état");return}if(q>i.qte){toast(`Il n'y a que ${i.qte} unité(s)`);return}m.etatAvant=i.etat;m.etatApres=ne;split(i,q,{etat:ne})}
+ put('moves',uid(),m);$('mqte').value=1;$('mnote').value='';toast('Mouvement enregistré')});
+
+/* export */
+function csv(){const h=['Article','Catégorie','Salle','Quantité','État','Seuil','Prix unitaire','Remarque'];
+ const rows=shown.map(i=>[i.nom,i.cat,i.salle,i.qte,i.etat,i.seuil,i.prix,i.note]);
+ return '\ufeff'+[h,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\r\n')}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='inventaire-materiel.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+/* démarrage */
+route();syncMv();render();
+async function load(){try{const d=await api({a:'list'});if(document.querySelector('dialog[open]'))return;S={items:d.items||{},moves:d.moves||{},salles:d.salles||{}};setStatus('on','Données enregistrées sur le serveur');render()}catch(e){if(e)setStatus('off','Serveur injoignable, nouvel essai…')}}
+load();setInterval(()=>{if(!document.hidden)load()},20000);
+addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
