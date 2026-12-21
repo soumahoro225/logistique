@@ -1,6 +1,8 @@
-# GéoPrisme · Logistique de l'école
+# GéoPrisme · Matériels Sikany
 
 Application de gestion du matériel d'une école (bancs, tableaux, fournitures, informatique…) : inventaire par salle, entrées, sorties, transferts, réparations, alertes de stock bas et export CSV. PHP + SQLite, protégée par mot de passe.
+
+Pour l'afficher comme onglet « Matériels Sikany » dans GéoPrisme > Gestion > Matériel, voir [integration-controle/LISEZMOI.md](integration-controle/LISEZMOI.md).
 
 ```
 GESTION DU MATÉRIEL SCOLAIRE : INSTALLATION SUR geoprisme.com

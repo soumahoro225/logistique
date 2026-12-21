@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Logistique de l'école · GeoPrisme</title>
+<title>Matériels Sikany · GéoPrisme</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .scroll{overflow-x:auto}
 header{background:var(--head);color:#fff}
+html.embed header .top{display:none}html.embed main{padding-top:16px}
 .navbar{background:var(--navd)}
 .top span.s{font-weight:500;color:#d9def0}
 .top p{margin:2px 0 0;color:#d9def0;font-size:13px}
@@ -92,13 +93,14 @@ dialog form{padding:20px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}.acts{text-align:start}.kpi b{font-size:32px}}
 @media(prefers-reduced-motion:no-preference){.bar .t div{transition:width .4s}}
 </style>
+<script>if(self!==top)document.documentElement.classList.add('embed')</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
  <div class="wrap top">
   <div>
-   <h1>GéoPrisme <span class="s">· Logistique de l'école</span></h1>
+   <h1>GéoPrisme <span class="s">· Matériels Sikany</span></h1>
    <p>Inventaire du matériel : bancs, tableaux, fournitures, informatique…</p>
   </div>
   <div class="status" id="status"><i></i><span>Connexion…</span><a href="logout.php" class="back">Déconnexion</a><a href="/controle/" class="back">← Espace interne</a></div>

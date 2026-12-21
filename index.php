@@ -22,10 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && hash_equals(csrf(), $_POST['csrf'] 
 $setup = $hash === null;
 ?><!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Logistique de l'école · GeoPrisme</title>
+<title>Matériels Sikany · GéoPrisme</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7fb;color:#16202a;font:16px/1.5 Inter,system-ui,sans-serif}
+body{margin:0;min-height:600px;display:grid;place-items:center;background:#f6f7fb;color:#16202a;font:16px/1.5 Inter,system-ui,sans-serif}
 form{background:#fff;width:min(420px,92vw);border:1px solid #e6e5ee;border-radius:12px;overflow:hidden}
 h1{margin:0;background:#1f3266;color:#fff;padding:18px 22px;font-size:22px;line-height:1.1}
 .b{padding:22px}label{display:block;font-size:14px;color:#5b6670;margin:12px 0 4px}
@@ -34,7 +34,7 @@ button{margin-top:18px;width:100%;min-height:44px;font:inherit;font-weight:700;b
 .err{color:#b3261e;font-weight:700}p{margin:0 0 8px}
 </style></head><body>
 <form method="post">
-<h1>GéoPrisme · Logistique de l'école</h1>
+<h1>GéoPrisme · Matériels Sikany</h1>
 <div class="b">
 <?php if ($setup): ?><p>Première connexion : choisissez le mot de passe qui protégera l'application.</p><?php endif; ?>
 <?php if ($err): ?><p class="err"><?= htmlspecialchars($err) ?></p><?php endif; ?>
